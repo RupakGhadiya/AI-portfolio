@@ -1,0 +1,19 @@
+# Env
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+
+# Python
+apps/ai-service/.venv/
+__pycache__/
+*.pyc
+
+# Misc
+.DS_Store
+*.log

@@ -1,0 +1,27 @@
+# Render Blueprint for the AI service (Docker).
+# In Render: New → Blueprint → point at this repo. Set the `sync: false` secrets
+# in the dashboard. The Next.js web app deploys separately on Vercel.
+
+services:
+  - type: web
+    name: rupakgpt-ai-service
+    runtime: docker
+    plan: starter
+    dockerfilePath: apps/ai-service/Dockerfile
+    dockerContext: apps/ai-service
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: SHARED_SECRET
+        sync: false # must match AI_SERVICE_SHARED_SECRET on Vercel
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false # Qdrant Cloud URL
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://your-domain.vercel.app
